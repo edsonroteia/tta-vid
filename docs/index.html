@@ -8,8 +8,10 @@
 <meta name="keywords" content="Video Reasoning, Test-Time Adaptation, Reinforcement Learning, Video-Language Models">
 <meta property="og:title" content="TTA-Vid: Generalized Test-Time Adaptation for Video Reasoning">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./static/images/page1.webp">
-<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://edsonroteia.github.io/tta-vid/">
+<meta property="og:url" content="https://edsonroteia.github.io/tta-vid/">
+<meta property="og:image" content="https://edsonroteia.github.io/tta-vid/static/images/page1.webp">
+<link rel="icon" href="https://edsonroteia.github.io/favicon.svg">
 <link rel="preload" href="./static/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./static/css/site.css">
 <script>
@@ -17,39 +19,54 @@
   (() => {
     let t = new URLSearchParams(location.search).get('theme');
     if (!t) try { t = localStorage.getItem('nl-theme'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
   })();
 </script>
 </head>
 <body>
 <header class="bar">
-  <a class="home" href="/"><img src="/images/profile_pic_bright.jpeg" alt="" width="28" height="28"><span>Edson Araujo</span></a>
+  <a class="home" aria-label="Edson Araujo homepage" href="https://edsonroteia.github.io/"><img src="https://edsonroteia.github.io/images/profile_pic_bright.jpeg" alt="" width="36" height="36"><span>Edson Araujo</span></a>
   <nav class="toc" aria-label="Sections">
     <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
   </nav>
-  <button class="theme" type="button" aria-label="Switch light / dark"></button>
+  <button class="theme" type="button" aria-label="Toggle dark mode"></button>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="top">
   <section class="hero">
     <div class="hero__text">
-      <p class="kicker"><span class="v">arXiv 2026</span><span>Reasoning</span></p>
-      <h1>TTA-Vid<small>Generalized Test-Time Adaptation for Video Reasoning</small></h1>
-      <p class="au"><a href="https://sjahagir.github.io/">Soumya Shamarao Jahagirdar</a><sup>1*</sup>, <a href="https://www.linkedin.com/in/edsonroteia/" class=me>Edson Araujo</a><sup>1*</sup>, <a href="https://annusha.github.io/">Anna Kukleva</a><sup>6</sup>, <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></p>
+      <div class="title">
+        <p class="kicker"><span class="v">arXiv 2026</span><span>Test-time adaptation</span></p>
+        <h1>TTA-Vid<small>Generalized Test-Time Adaptation for Video Reasoning</small></h1>
+        <a class="sheet" href="https://arxiv.org/pdf/2604.00696" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+      </div>
+      <p class="au"><a href="https://sjahagir.github.io/">Soumya Shamarao Jahagirdar</a><sup>1*</sup>, <a href="https://www.linkedin.com/in/edsonroteia/" class="me">Edson Araujo</a><sup>1*</sup>, <a href="https://annusha.github.io/">Anna Kukleva</a><sup>6</sup>, <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></p>
       <p class="eq">* Equal contribution</p>
-      <p class="aff"><span><sup>1</sup>University of Tubingen</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tuebingen AI Center</span><span><sup>6</sup>Max Planck Institute for Informatics, SIC</span></p>
-      <div class="acts"><a href="https://arxiv.org/abs/2604.00696" class="primary" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/pdf/2604.00696" target="_blank" rel="noopener">PDF ↗</a><span class="soon" title="Coming soon">Code<small>soon</small></span><a href="#bibtex">BibTeX</a></div>
+      <p class="aff"><span><sup>1</sup>University of Tübingen</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tübingen AI Center</span><span><sup>6</sup>Max Planck Institute for Informatics, SIC</span></p>
+      <div class="acts">
+        <a href="https://arxiv.org/abs/2604.00696" class="primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>arXiv</a>
+        <a href="https://arxiv.org/pdf/2604.00696" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z M14 3v6h5 M10 13h5m-5 4h5"/></svg>PDF</a>
+        <a href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v3q0 3-3 3 3 0 3 3v3a2 2 0 0 0 2 2h2m6-16h2a2 2 0 0 1 2 2v3q0 3 3 3-3 0-3 3v3a2 2 0 0 1-2 2h-2"/></svg>BibTeX</a>
+        <span class="soon">Code coming soon</span>
+      </div>
     </div>
-    <a class="sheet" href="https://arxiv.org/pdf/2604.00696" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+
+    <figure class="glance" id="overview">
+      <h2>How it works</h2>
+      <button class="zoom" type="button" aria-label="Enlarge TTA-Vid method diagram" aria-haspopup="dialog">
+        <span class="fig" data-fig="ttavid"></span>
+        <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+      </button>
+      <figcaption>We ask the same question about several subsets of video frames. Agreement with the majority answer gives us a reward for updating both the model and the frame sampler at test time, without labels.</figcaption>
+    </figure>
   </section>
 
-<section class="sec sec--wide" id="overview"><h2>At a glance</h2><div class="sec__body"><figure class="glance"><div class="fig" data-fig="ttavid" role="img" aria-label="Schematic of the method"></div><figcaption>Several frame subsets of the same video each get an answer; the majority answer becomes the reward that updates both the model and the frame sampler, with no labels.</figcaption></figure></div></section>
 <section class="sec" id="abstract"><h2>Abstract</h2><div class="sec__body"><div class="prose"><p> Recent video reasoning models have shown strong results on temporal and multimodal understanding, yet they depend on large-scale supervised data and multi-stage training pipelines, making them costly to train and difficult to adapt to new domains. </p>
 <p> In this work, we leverage the paradigm of Test-Time Reinforcement Learning on video-language data to allow for adapting a pretrained model to incoming video samples at test time without explicit labels. The proposed test-time adaptation for video approach (TTA-Vid) performs step-by-step reasoning at inference time on multiple frame subsets. We then use a batch-aware frequency-based reward computed across different frame subsets as pseudo ground truth to update the model. </p>
 <p> We show that the resulting model, trained on a single batch or even a single sample from a dataset, is able to generalize at test time to the whole dataset and even across datasets. Additionally, we propose a multi-armed bandit strategy for adaptive frame selection that learns to prioritize informative frames, guided by the same reward formulation. </p></div><figure class="plate plate--strip"><a class="plate__img" href="./static/images/teaser.png" aria-label="Open full size"><img src="./static/images/teaser.webp" alt="TTA-Vid teaser figure" width="1958" height="538" loading="lazy" decoding="async"></a><figcaption>TTA-Vid adapts vision-language models at test time by sampling multiple frame subsets, enforcing majority-consistency among generated answers, and updating a frame-importance distribution via a multi-armed bandit.</figcaption></figure></div></section>
 <section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/method.png" aria-label="Open full size"><img src="./static/images/method.webp" alt="TTA-Vid method overview" width="2400" height="1576" loading="lazy" decoding="async"></a><figcaption>TTA-Vid performs test-time adaptation of model parameters through a batch-aware reinforcement learning objective and adaptively selects the most informative frames using a multi-armed bandit approach. Both components leverage a shared reward signal computed across multiple video frame subsets, enabling the model to jointly learn what to predict and which frames to attend to.</figcaption></figure></div></section>
-<section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Comparison to State-of-the-Art</h3><div class="tbl" tabindex="0" role="region" aria-label="Comparison to State-of-the-Art"><table>
+<section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Benchmark comparison</h3><div class="tbl" tabindex="0" role="region" aria-label="Benchmark comparison"><table>
   <thead>
     <tr>
       <th>Model</th>
@@ -223,19 +240,25 @@
       <td><strong>55.13</strong></td>
     </tr>
   </tbody>
-</table></div><p class="cap">TTA-Vid outperforms video reasoning models trained on large-scale supervised data (e.g., Video-RFT with 100K+ CoT samples), using only 32 unlabeled samples at test time.</p><h3>Qualitative Analysis</h3><figure class="plate"><a class="plate__img" href="./static/images/qualitative.png" aria-label="Open full size"><img src="./static/images/qualitative.webp" alt="Qualitative comparison of frame selection strategies" width="1904" height="1671" loading="lazy" decoding="async"></a><figcaption><strong>Qualitative comparison of frame selection strategies.</strong> Random sampling (left) vs. our learned selection (right) on two VideoMMMU examples. Our adaptive frame selection learns to prioritize frames containing task-relevant information, leading to correct answers where random sampling fails.</figcaption></figure><h3>Learned Frame Distributions</h3><figure class="plate plate--pair"><div><img src="./static/images/frame_dist_uniform.webp" alt="Uniform frame distribution" width="2400" height="704" loading="lazy"><span>Uniform initialization</span></div><div><img src="./static/images/frame_dist_clip.webp" alt="CLIP-based frame distribution" width="2400" height="704" loading="lazy"><span>CLIP-based initialization</span></div><figcaption>The multi-armed bandit learns to concentrate sampling probability on informative frames. Over training, the distribution shifts from uniform/CLIP-based to task-relevant frame selection.</figcaption></figure></div></section>
+</table></div><p class="cap">TTA-Vid outperforms video reasoning models trained on large-scale supervised data (e.g., Video-RFT with 100K+ CoT samples), using only 32 unlabeled samples at test time.</p><h3>Qualitative analysis</h3><figure class="plate"><a class="plate__img" href="./static/images/qualitative.png" aria-label="Open full size"><img src="./static/images/qualitative.webp" alt="Qualitative comparison of frame selection strategies" width="1904" height="1671" loading="lazy" decoding="async"></a><figcaption><strong>Qualitative comparison of frame selection strategies.</strong> Random sampling (left) vs. our learned selection (right) on two VideoMMMU examples. Our adaptive frame selection learns to prioritize frames containing task-relevant information, leading to correct answers where random sampling fails.</figcaption></figure><h3>Learned frame distributions</h3><figure class="plate plate--pair"><div><img src="./static/images/frame_dist_uniform.webp" alt="Uniform frame distribution" width="2400" height="704" loading="lazy"><span>Uniform initialization</span></div><div><img src="./static/images/frame_dist_clip.webp" alt="CLIP-based frame distribution" width="2400" height="704" loading="lazy"><span>CLIP-based initialization</span></div><figcaption>The multi-armed bandit learns to concentrate sampling probability on informative frames. Over training, the distribution shifts from uniform/CLIP-based to task-relevant frame selection.</figcaption></figure></div></section>
 <section class="sec" id="bibtex"><h2>BibTeX</h2><div class="sec__body"><div class="bib"><pre><code>@article{jahagirdar2026tta,
   title={TTA-Vid: Generalized Test-Time Adaptation for Video Reasoning},
   author={Jahagirdar, Soumya Shamarao and Araujo, Edson and Kukleva, Anna and Mirza, M Jehanzeb and Bhati, Saurabhchand and Thomas, Samuel and Kingsbury, Brian and Feris, Rogerio and Glass, James R and Kuehne, Hilde},
   journal={arXiv preprint arXiv:2604.00696},
   year={2026}
-}</code></pre><button type="button" class="copy">Copy</button></div></div></section>
+}</code></pre><button type="button" class="copy" aria-live="polite">Copy</button></div></div></section>
 </main>
 
 <footer class="foot">
-  <a href="/">← Edson Araujo</a>
-  <span>TTA-Vid · Generalized Test-Time Adaptation for Video Reasoning</span>
+  <a href="https://edsonroteia.github.io/">← Edson Araujo</a>
+  <a href="#top">Back to top ↑</a>
 </footer>
+
+<dialog aria-labelledby="figure-title">
+  <header><h2 id="figure-title">TTA-Vid</h2><form method="dialog"><button type="submit" aria-label="Close diagram" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form></header>
+  <div class="canvas" tabindex="0" role="region" aria-label="Enlarged method diagram"></div>
+  <p></p>
+</dialog>
 
 <script>window.FIGS_IMG = './static/images/figs/';</script>
 <script src="./static/js/figs.js"></script>
